@@ -2,7 +2,7 @@
 
 # name: discourse-trade-reputation
 # about: Trade feedback and reputation for Marketplace transactions
-# version: 0.0.1
+# version: 1.0.0
 # authors: Discourse Trade Reputation
 
 enabled_site_setting :trade_reputation_enabled

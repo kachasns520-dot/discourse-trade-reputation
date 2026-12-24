@@ -1,0 +1,13 @@
+# Notices
+
+This project is a fork of:
+
+    https://github.com/dupless54/discourse-trade-reputation
+
+The upstream repository does not ship a LICENSE file. This fork keeps the
+original author attribution (`dupless54`) and adds the MIT license found in
+`LICENSE` for the code as distributed here.
+
+This plugin depends on `discourse-marketplace` >= 1.0.0. It reads the
+marketplace public contract (`Marketplace::TradeContract`, version 1) and does
+not write to marketplace tables.

@@ -91,7 +91,7 @@ Repository development guidance intentionally points agents to the current Disco
 
 ## Installation
 
-Install Marketplace first, then Trade Reputation:
+Requirements: Discourse 2026.11+, `discourse-marketplace` **>= 1.0.0**. Install Marketplace first, then Trade Reputation. Pin both to `v1.0.0`; never track `main`.
 
 ```yaml
 hooks:
@@ -99,8 +99,8 @@ hooks:
     - exec:
         cd: $home/plugins
         cmd:
-          - git clone https://github.com/dupless54/discourse-marketplace.git
-          - git clone https://github.com/dupless54/discourse-trade-reputation.git
+          - git clone --depth 1 --branch v1.0.0 https://github.com/dupless54/discourse-marketplace.git
+          - git clone --depth 1 --branch v1.0.0 https://github.com/dupless54/discourse-trade-reputation.git
 ```
 
 Rebuild Discourse:
@@ -110,7 +110,7 @@ cd /var/discourse
 ./launcher rebuild app
 ```
 
-Enable `trade_reputation_enabled` after both plugins are available.
+Enable `trade_reputation_enabled` after both plugins are available. If Marketplace is missing or older than the contract version this plugin needs, the plugin logs a clear error and disables itself instead of breaking the site.
 
 ## Security Notes
 
@@ -123,3 +123,7 @@ For repository-specific development rules, see [`AGENTS.md`](AGENTS.md).
 ## Support
 
 If Trade Reputation is useful to your marketplace community, you can support continued development through the Buy Me a Coffee banner at the top of this README.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE) for the upstream attribution.
