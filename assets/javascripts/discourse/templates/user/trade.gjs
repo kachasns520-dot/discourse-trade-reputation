@@ -2,7 +2,6 @@ import Component from "@glimmer/component";
 import { hash } from "@ember/helper";
 import { LinkTo } from "@ember/routing";
 import { trustHTML } from "@ember/template";
-import RouteTemplate from "ember-route-template";
 import dAvatar from "discourse/ui-kit/helpers/d-avatar";
 import dConcatClass from "discourse/ui-kit/helpers/d-concat-class";
 import dFormatDate from "discourse/ui-kit/helpers/d-format-date";
@@ -29,19 +28,6 @@ class UserTrade extends Component {
 
   get meta() {
     return this.args.model.meta;
-  }
-
-  buildWindow(key) {
-    const data = this.summary[key];
-    const positivePercentage = data.positive_percentage;
-
-    return {
-      key,
-      labelKey: `trade_reputation.trade.summary.windows.${key}`,
-      data,
-      hasPositivePercentage:
-        positivePercentage !== null && positivePercentage !== undefined,
-    };
   }
 
   get allTimeWindow() {
@@ -118,17 +104,30 @@ class UserTrade extends Component {
     return this.meta.page + 1;
   }
 
+  buildWindow(key) {
+    const data = this.summary[key];
+    const positivePercentage = data.positive_percentage;
+
+    return {
+      key,
+      labelKey: `trade_reputation.trade.summary.windows.${key}`,
+      data,
+      hasPositivePercentage:
+        positivePercentage !== null && positivePercentage !== undefined,
+    };
+  }
+
   <template>
     <div class="trade-reputation-user-trade">
       <section
-        class="trade-reputation-hero"
         aria-labelledby="trade-reputation-hero-heading"
+        class="trade-reputation-hero"
       >
         <div class="trade-reputation-hero__header">
           <div class="trade-reputation-hero__heading-group">
             <h2
-              id="trade-reputation-hero-heading"
               class="trade-reputation-hero__heading"
+              id="trade-reputation-hero-heading"
             >
               {{i18n "trade_reputation.trade.summary.overview_heading"}}
             </h2>
@@ -163,7 +162,7 @@ class UserTrade extends Component {
           </p>
         </div>
 
-        <div class="trade-reputation-hero__distribution" aria-hidden="true">
+        <div aria-hidden="true" class="trade-reputation-hero__distribution">
           <span class="trade-reputation-hero__bar">
             <span
               class="trade-reputation-hero__bar-segment -positive"
@@ -232,8 +231,8 @@ class UserTrade extends Component {
       </section>
 
       <section
-        class="trade-reputation-periods"
         aria-labelledby="trade-reputation-periods-heading"
+        class="trade-reputation-periods"
       >
         <div class="trade-reputation-section-heading">
           <div>
@@ -287,8 +286,8 @@ class UserTrade extends Component {
       </section>
 
       <section
-        class="trade-reputation-history"
         aria-labelledby="trade-reputation-history-heading"
+        class="trade-reputation-history"
       >
         <div class="trade-reputation-history__header">
           <div>
@@ -358,9 +357,9 @@ class UserTrade extends Component {
                     </span>
 
                     <LinkTo
-                      @route="tradeReputationFeedbackShow"
-                      @model={{feedback.public_id}}
                       class="trade-reputation-history__details"
+                      @model={{feedback.public_id}}
+                      @route="tradeReputationFeedbackShow"
                     >
                       {{i18n "trade_reputation.trade.history.details"}}
                       {{dIcon "chevron-right"}}
@@ -373,15 +372,15 @@ class UserTrade extends Component {
 
           {{#if this.hasPagination}}
             <nav
-              class="trade-reputation-history__pagination"
               aria-label={{i18n "trade_reputation.trade.pagination.nav_label"}}
+              class="trade-reputation-history__pagination"
             >
               <div class="trade-reputation-history__pagination-slot -previous">
                 {{#if this.hasPrevious}}
                   <LinkTo
-                    @route="user.trade"
-                    @query={{hash page=this.previousPage}}
                     class="btn btn-default trade-reputation-history__pagination-previous"
+                    @query={{hash page=this.previousPage}}
+                    @route="user.trade"
                   >
                     {{dIcon "chevron-left"}}
                     {{i18n "trade_reputation.trade.pagination.previous"}}
@@ -400,9 +399,9 @@ class UserTrade extends Component {
               <div class="trade-reputation-history__pagination-slot -next">
                 {{#if this.hasNext}}
                   <LinkTo
-                    @route="user.trade"
-                    @query={{hash page=this.nextPage}}
                     class="btn btn-default trade-reputation-history__pagination-next"
+                    @query={{hash page=this.nextPage}}
+                    @route="user.trade"
                   >
                     {{i18n "trade_reputation.trade.pagination.next"}}
                     {{dIcon "chevron-right"}}
@@ -431,4 +430,4 @@ class UserTrade extends Component {
   </template>
 }
 
-export default RouteTemplate(UserTrade);
+export default UserTrade;

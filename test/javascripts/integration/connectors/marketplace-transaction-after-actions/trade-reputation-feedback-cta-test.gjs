@@ -1,4 +1,4 @@
-import { render, settled } from "@ember/test-helpers";
+import { render } from "@ember/test-helpers";
 import { module, test } from "qunit";
 import { setupRenderingTest } from "discourse/tests/helpers/component-test";
 import pretender, { response } from "discourse/tests/helpers/create-pretender";
@@ -93,7 +93,7 @@ module(
           <TradeReputationFeedbackCta @outletArgs={{this.outletArgs}} />
         </template>
       );
-      await settled();
+      
 
       assert.dom(CTA_SELECTOR).doesNotExist();
     });

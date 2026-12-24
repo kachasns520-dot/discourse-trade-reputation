@@ -11,6 +11,10 @@ module TradeReputation
     enum :rating, { negative: 0, neutral: 1, positive: 2 }, validate: true
     enum :moderation_status, { active: 0, invalidated: 10 }, validate: true
 
+    # Public reputation only counts active rows whose transaction is still
+    # completed. Orphaned rows stay in the table for audit.
+    scope :publicly_visible, -> { active.where(orphaned_at: nil) }
+
     before_validation :ensure_public_id, on: :create
 
     validates :public_id, presence: true, uniqueness: true
@@ -21,6 +25,10 @@ module TradeReputation
     validates :reviewer_id, uniqueness: { scope: :marketplace_transaction_id }
     validates :moderation_reason, presence: true, length: { maximum: 1000 }, if: :invalidated?
     validate :reviewer_differs_from_reviewee
+
+    def orphaned?
+      orphaned_at.present?
+    end
 
     private
 

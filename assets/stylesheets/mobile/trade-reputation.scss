@@ -4,7 +4,6 @@
   --trade-reputation-mobile-gap: 0.875rem;
   --trade-reputation-mobile-radius: 1rem;
   --trade-reputation-mobile-touch: 2.75rem;
-
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -665,7 +664,7 @@
   }
 }
 
-@media (max-width: 390px) {
+@media (width <= 390px) {
   .trade-reputation-hero {
     &__legend {
       grid-template-columns: minmax(0, 1fr);

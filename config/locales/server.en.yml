@@ -7,3 +7,7 @@ en:
       temporarily_unavailable: "Trade reputation is temporarily unavailable."
       feedback_ineligible: "This feedback could not be submitted."
       duplicate_feedback: "You have already submitted feedback for this transaction."
+      feedback_not_allowed: "Your account cannot leave feedback right now."
+      rate_limited: "Too many requests. Try again in %{retry_after} seconds."
+      marketplace_required: "The Marketplace plugin (1.0.0 or newer) must be installed and enabled."
+      page_out_of_range: "That page is out of range."

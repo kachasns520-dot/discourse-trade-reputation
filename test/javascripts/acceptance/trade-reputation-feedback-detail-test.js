@@ -1,6 +1,5 @@
 import { click, fillIn, visit } from "@ember/test-helpers";
 import { test } from "qunit";
-import pretender from "discourse/tests/helpers/create-pretender";
 import { acceptance } from "discourse/tests/helpers/qunit-helpers";
 
 const PUBLIC_ID = "11111111-1111-4111-8111-111111111111";

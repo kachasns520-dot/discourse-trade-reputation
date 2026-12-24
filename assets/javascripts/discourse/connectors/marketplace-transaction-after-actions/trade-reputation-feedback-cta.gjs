@@ -22,6 +22,14 @@ export default class TradeReputationMarketplaceFeedbackCta extends Component {
     return this.args.outletArgs?.transaction?.id;
   }
 
+  get alreadyReviewed() {
+    return !!this.eligibility?.already_reviewed;
+  }
+
+  get isEligible() {
+    return !!this.eligibility?.eligible;
+  }
+
   // static shouldRender only gates whether the connector is instantiated
   // when mounted through the real PluginOutlet -- it isn't consulted by
   // every possible render path, so this checks status again before firing
@@ -50,29 +58,21 @@ export default class TradeReputationMarketplaceFeedbackCta extends Component {
     }
   }
 
-  get alreadyReviewed() {
-    return !!this.eligibility?.already_reviewed;
-  }
-
-  get isEligible() {
-    return !!this.eligibility?.eligible;
-  }
-
   <template>
     {{#if this.alreadyReviewed}}
       <span
         class="btn btn-default disabled trade-reputation-feedback-cta trade-reputation-feedback-cta--reviewed"
-        title={{i18n "trade_reputation.feedback_new.already_reviewed_cta"}}
         role="status"
+        title={{i18n "trade_reputation.feedback_new.already_reviewed_cta"}}
       >
         {{dIcon "circle-check"}}
         {{i18n "trade_reputation.feedback_new.already_reviewed_cta"}}
       </span>
     {{else if this.isEligible}}
       <LinkTo
-        @route="tradeReputationFeedbackNew"
-        @query={{hash transaction_id=@outletArgs.transaction.id}}
         class="btn btn-primary trade-reputation-feedback-cta"
+        @query={{hash transaction_id=@outletArgs.transaction.id}}
+        @route="tradeReputationFeedbackNew"
       >
         {{dIcon "circle-check"}}
         {{i18n "trade_reputation.feedback_new.cta"}}

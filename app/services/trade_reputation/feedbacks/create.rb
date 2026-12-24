@@ -19,6 +19,7 @@ module TradeReputation
     end
 
     step :verify_marketplace_contract_available
+    step :verify_actor_can_leave_feedback
     step :fetch_transaction_info
     step :verify_participant
     step :determine_reviewee
@@ -27,13 +28,18 @@ module TradeReputation
     private
 
     def verify_marketplace_contract_available
-      available =
-        defined?(::Marketplace::TradeContract) &&
-          ::Marketplace::TradeContract.respond_to?(:completed_transaction_info) &&
-          ::Marketplace::TradeContract.const_defined?(:VERSION, false) &&
-          ::Marketplace::TradeContract::VERSION == 1
+      fail_step!(marketplace_contract_unavailable: true) if !TradeReputation::MarketplaceBridge.available?
+    end
 
-      fail_step!(marketplace_contract_unavailable: true) unless available
+    # Being a participant is not enough: silenced and suspended accounts must
+    # not be able to leave reputation signals while their account is limited.
+    # Anonymous callers fall through to verify_participant, which keeps the
+    # generic ineligible marker for them.
+    def verify_actor_can_leave_feedback(guardian:)
+      user = guardian.user
+      return if user.blank?
+
+      fail_step!(feedback_not_allowed: true) if guardian.is_silenced? || user.suspended?
     end
 
     def fetch_transaction_info(params:)

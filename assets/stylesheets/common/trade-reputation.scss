@@ -5,7 +5,6 @@
   --trade-reputation-muted: var(--primary-medium);
   --trade-reputation-surface: var(--secondary);
   --trade-reputation-subtle: var(--primary-very-low);
-
   box-sizing: border-box;
   max-width: 100%;
   min-width: 0;
@@ -632,7 +631,7 @@
   &__rating {
     flex: 0 0 auto;
     padding: 0.35rem 0.7rem;
-    border: 1px solid currentColor;
+    border: 1px solid currentcolor;
 
     &.positive {
       color: var(--success);
@@ -1047,7 +1046,7 @@
   }
 }
 
-@media (max-width: 850px) {
+@media (width <= 850px) {
   .trade-reputation-hero {
     &__header {
       flex-direction: column;
@@ -1078,7 +1077,7 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (width <= 600px) {
   .trade-reputation-section-heading,
   .trade-reputation-history__header {
     align-items: flex-start;

@@ -5,6 +5,8 @@ module TradeReputation
     requires_plugin TradeReputation::PLUGIN_NAME
     requires_login only: %i[eligibility create invalidate]
 
+    before_action :rate_limit_feedback_creation, only: :create
+
     def create
       TradeReputation::Feedbacks::Create.call(
         guardian: guardian,
@@ -13,6 +15,9 @@ module TradeReputation
         on_success { render json: { success: true }, status: :created }
         on_failed_step(:verify_marketplace_contract_available) do
           render_json_error(I18n.t("trade_reputation.errors.temporarily_unavailable"), status: 503)
+        end
+        on_failed_step(:verify_actor_can_leave_feedback) do
+          render_json_error(I18n.t("trade_reputation.errors.feedback_not_allowed"), status: 403)
         end
         on_failed_step(:save_feedback) do
           render_json_error(I18n.t("trade_reputation.errors.duplicate_feedback"), status: 409)
@@ -25,7 +30,7 @@ module TradeReputation
 
     def show
       feedback =
-        TradeReputation::Feedback.active.includes(:reviewee).find_by!(public_id: params[:public_id])
+        TradeReputation::Feedback.publicly_visible.includes(:reviewee).find_by!(public_id: params[:public_id])
       raise Discourse::NotFound if feedback.reviewee.blank? || !guardian.can_see_profile?(feedback.reviewee)
 
       unless marketplace_contract_available?
@@ -36,6 +41,13 @@ module TradeReputation
       end
 
       info = ::Marketplace::TradeContract.completed_transaction_info(feedback.marketplace_transaction_id)
+      if info.blank?
+        # The transaction is gone or no longer completed: keep the row for
+        # audit but take it out of every public aggregate from now on.
+        feedback.update_columns(orphaned_at: Time.zone.now) if feedback.orphaned_at.nil?
+        raise Discourse::NotFound
+      end
+
       raise Discourse::NotFound unless feedback_matches_transaction?(feedback, info)
 
       unless marketplace_detail_contract_available?(info)
@@ -110,6 +122,16 @@ module TradeReputation
 
     private
 
+    def rate_limit_feedback_creation
+      RateLimiter.new(current_user, "trade_reputation_feedback_#{1.day.to_i}", 10, 1.day).performed!
+    rescue RateLimiter::LimitExceeded => e
+      response.headers["Retry-After"] = e.available_in.to_s
+      render_json_error(
+        I18n.t("trade_reputation.errors.rate_limited", retry_after: e.available_in),
+        status: 429,
+      )
+    end
+
     def feedback_for_moderation
       if params[:public_id].present?
         TradeReputation::Feedback.find_by!(public_id: params[:public_id])
@@ -131,10 +153,7 @@ module TradeReputation
     end
 
     def marketplace_contract_available?
-      defined?(::Marketplace::TradeContract) &&
-        ::Marketplace::TradeContract.respond_to?(:completed_transaction_info) &&
-        ::Marketplace::TradeContract.const_defined?(:VERSION, false) &&
-        ::Marketplace::TradeContract::VERSION == 1
+      TradeReputation::MarketplaceBridge.available?
     end
 
     def marketplace_detail_contract_available?(info)

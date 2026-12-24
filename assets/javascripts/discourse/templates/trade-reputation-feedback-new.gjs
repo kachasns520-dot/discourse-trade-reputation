@@ -1,21 +1,19 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
-import { action } from "@ember/object";
 import { concat } from "@ember/helper";
-import RouteTemplate from "ember-route-template";
+import { action } from "@ember/object";
 import Form from "discourse/components/form";
 import { ajax } from "discourse/lib/ajax";
 import dIcon from "discourse/ui-kit/helpers/d-icon";
-import { eq, not } from "discourse/truth-helpers";
 import { i18n } from "discourse-i18n";
 
 const RATING_VALUES = ["positive", "neutral", "negative"];
 
 class TradeReputationFeedbackNew extends Component {
-  ratingValues = RATING_VALUES;
-
   @tracked phase = "form";
+
   @tracked submissionError = null;
+  ratingValues = RATING_VALUES;
 
   get eligibilityState() {
     return this.args.model.state;
@@ -66,7 +64,7 @@ class TradeReputationFeedbackNew extends Component {
   <template>
     <div class="trade-reputation-feedback-new">
       <header class="trade-reputation-feedback-new__header">
-        <div class="trade-reputation-feedback-new__header-icon" aria-hidden="true">
+        <div aria-hidden="true" class="trade-reputation-feedback-new__header-icon">
           {{dIcon "circle-check"}}
         </div>
         <div>
@@ -93,7 +91,7 @@ class TradeReputationFeedbackNew extends Component {
         </div>
       {{/if}}
 
-      <div class="trade-reputation-feedback-new__content" aria-live="polite">
+      <div aria-live="polite" class="trade-reputation-feedback-new__content">
         {{#if (eq this.eligibilityState "invalid")}}
           <div class="trade-reputation-feedback-new__message -warning">
             {{dIcon "circle-exclamation"}}
@@ -136,8 +134,8 @@ class TradeReputationFeedbackNew extends Component {
           </div>
         {{else if this.showForm}}
           <Form
-            @onSubmit={{this.handleSubmit}}
             class="trade-reputation-feedback-new__form"
+            @onSubmit={{this.handleSubmit}}
             as |form data|
           >
             {{#if this.submissionError}}
@@ -188,8 +186,8 @@ class TradeReputationFeedbackNew extends Component {
             <div class="trade-reputation-feedback-new__submit-row">
               <p>{{i18n "trade_reputation.feedback_new.submit_notice"}}</p>
               <form.Submit
-                @label="trade_reputation.feedback_new.submit"
                 @disabled={{not data.rating}}
+                @label="trade_reputation.feedback_new.submit"
               />
             </div>
           </Form>
@@ -199,4 +197,4 @@ class TradeReputationFeedbackNew extends Component {
   </template>
 }
 
-export default RouteTemplate(TradeReputationFeedbackNew);
+export default TradeReputationFeedbackNew;

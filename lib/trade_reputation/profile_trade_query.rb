@@ -4,6 +4,7 @@ module TradeReputation
   class ProfileTradeQuery
     DEFAULT_PER_PAGE = 30
     MAX_PER_PAGE = 100
+    MAX_PAGE = 200
 
     def initialize(user:, params:, guardian:)
       @user = user
@@ -12,6 +13,11 @@ module TradeReputation
     end
 
     def results
+      # Re-check stored feedback against the marketplace contract before
+      # computing totals, so a transaction that stopped being completed can
+      # never keep contributing to a public score.
+      TradeReputation::Feedbacks::Reconcile.for_reviewee!(user.id)
+
       { summary: summary, feedbacks: feedbacks, meta: meta }
     end
 
@@ -53,7 +59,7 @@ module TradeReputation
     end
 
     def given_total
-      TradeReputation::Feedback.active.where(reviewer_id: user.id).count
+      TradeReputation::Feedback.publicly_visible.where(reviewer_id: user.id).count
     end
 
     def feedbacks
@@ -83,7 +89,7 @@ module TradeReputation
     end
 
     def received_scope
-      TradeReputation::Feedback.active.where(reviewee_id: user.id)
+      TradeReputation::Feedback.publicly_visible.where(reviewee_id: user.id)
     end
 
     def total
@@ -112,7 +118,10 @@ module TradeReputation
       raw = params[:page]
       return 1 if raw.blank?
 
-      positive_integer(raw, :page)
+      page = positive_integer(raw, :page)
+      raise Discourse::InvalidParameters.new(:page) if page > MAX_PAGE
+
+      page
     end
 
     def fetch_per_page

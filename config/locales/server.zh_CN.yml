@@ -1,0 +1,12 @@
+zh_CN:
+  site_settings:
+    trade_reputation_enabled: "启用交易信誉插件"
+  trade_reputation:
+    errors:
+      temporarily_unavailable: "交易信誉功能暂时不可用。"
+      feedback_ineligible: "这笔交易不能提交评价。"
+      duplicate_feedback: "你已经为这笔交易提交过评价。"
+      feedback_not_allowed: "当前账号状态不能提交评价。"
+      marketplace_required: "需要先安装并启用 Marketplace 插件（1.0.0 及以上）。"
+      page_out_of_range: "页码超出范围。"
+      rate_limited: "操作太频繁，请 %{retry_after} 秒后再试。"

@@ -1,9 +1,8 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
-import { action } from "@ember/object";
 import { on } from "@ember/modifier";
+import { action } from "@ember/object";
 import { service } from "@ember/service";
-import RouteTemplate from "ember-route-template";
 import { ajax } from "discourse/lib/ajax";
 import dConcatClass from "discourse/ui-kit/helpers/d-concat-class";
 import dFormatDate from "discourse/ui-kit/helpers/d-format-date";
@@ -108,8 +107,8 @@ class TradeReputationFeedbackShow extends Component {
       </header>
 
       <section
-        class="trade-reputation-feedback-detail__card"
         aria-labelledby="trade-reputation-detail-context-heading"
+        class="trade-reputation-feedback-detail__card"
       >
         <div class="trade-reputation-feedback-detail__section-heading">
           <div>
@@ -174,8 +173,8 @@ class TradeReputationFeedbackShow extends Component {
 
       {{#if this.feedback.comment}}
         <section
-          class="trade-reputation-feedback-detail__feedback"
           aria-labelledby="trade-reputation-detail-feedback-heading"
+          class="trade-reputation-feedback-detail__feedback"
         >
           <div class="trade-reputation-feedback-detail__section-heading">
             <div>
@@ -193,8 +192,8 @@ class TradeReputationFeedbackShow extends Component {
 
       {{#if this.canModerate}}
         <section
-          class="trade-reputation-feedback-detail__moderation"
           aria-labelledby="trade-reputation-moderation-heading"
+          class="trade-reputation-feedback-detail__moderation"
         >
           <div class="trade-reputation-feedback-detail__moderation-heading">
             <span aria-hidden="true">{{dIcon "circle-exclamation"}}</span>
@@ -224,21 +223,21 @@ class TradeReputationFeedbackShow extends Component {
               {{i18n "trade_reputation.feedback_detail.moderation.reason_label"}}
             </label>
             <textarea
-              id="trade-reputation-moderation-reason"
               class="trade-reputation-feedback-detail__moderation-reason"
+              disabled={{this.invalidating}}
+              id="trade-reputation-moderation-reason"
               maxlength="1000"
               value={{this.moderationReason}}
-              disabled={{this.invalidating}}
               {{on "input" this.updateModerationReason}}
             ></textarea>
 
             <div class="trade-reputation-feedback-detail__moderation-actions">
               <p>{{i18n "trade_reputation.feedback_detail.moderation.audit_notice"}}</p>
               <button
-                type="button"
+                aria-busy={{this.invalidating}}
                 class="btn btn-danger trade-reputation-feedback-detail__invalidate-button"
                 disabled={{this.invalidateDisabled}}
-                aria-busy={{this.invalidating}}
+                type="button"
                 {{on "click" this.invalidateFeedback}}
               >
                 {{#if this.invalidating}}
@@ -264,4 +263,4 @@ class TradeReputationFeedbackShow extends Component {
   </template>
 }
 
-export default RouteTemplate(TradeReputationFeedbackShow);
+export default TradeReputationFeedbackShow;
