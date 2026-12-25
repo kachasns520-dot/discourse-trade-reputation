@@ -22,11 +22,12 @@ module TradeReputation
       return if transaction_ids.empty?
 
       states = ::Marketplace::TradeContract.transaction_states(transaction_ids)
-      # Only rows whose transaction still exists but is no longer completed are
-      # invalidated here. A missing id is left alone: that is what a different
-      # database, a partial restore, or a plain fixture looks like, and calling
-      # it invalid would wipe legitimate history.
-      invalid = transaction_ids.select { |id| states.key?(id) && states[id] != :completed }
+      # Only an explicitly cancelled transaction invalidates feedback. A
+      # missing id or a pending one is left alone: a missing row is what a
+      # different database or a partial restore looks like, and a pending row
+      # with feedback is impossible through the app (feedback needs a completed
+      # transaction), so treating either as invalid would wipe real history.
+      invalid = transaction_ids.select { |id| states[id] == :cancelled }
       return if invalid.empty?
 
       now = Time.zone.now
