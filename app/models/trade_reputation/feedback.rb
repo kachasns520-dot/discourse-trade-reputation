@@ -65,8 +65,8 @@ end
 #
 # Indexes
 #
-#  idx_trade_reputation_feedbacks_public_history     (reviewee_id,moderation_status,created_at)
 #  idx_trade_reputation_feedbacks_orphaned           (orphaned_at) WHERE (orphaned_at IS NOT NULL)
+#  idx_trade_reputation_feedbacks_public_history     (reviewee_id,moderation_status,created_at)
 #  idx_trade_reputation_feedbacks_public_id          (public_id) UNIQUE
 #  idx_trade_reputation_feedbacks_reviewee_created   (reviewee_id,created_at)
 #  idx_trade_reputation_feedbacks_reviewer           (reviewer_id)
