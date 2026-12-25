@@ -1,7 +1,7 @@
 {
   "tests": {
     "requiredPlugins": [
-      "https://github.com/dupless54/discourse-marketplace.git"
+      "https://github.com/kachasns520-dot/discourse-marketplace.git"
     ]
   }
 }
